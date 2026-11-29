@@ -6,7 +6,7 @@ import ProductCard from '../components/ProductCard';
 
 export default function Cart() {
   const { cart, removeFromCart, changeCartQty, showToast } = useCart();
-  const { currentUser } = useAuth();
+  // const { currentUser } = useAuth(); // unused
   const navigate = useNavigate();
 
   const [couponCode, setCouponCode] = useState('');

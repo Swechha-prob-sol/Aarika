@@ -143,7 +143,7 @@ export default function Payment() {
     if (!isAllowed && checkoutItems.length === 0) {
       navigate('/cart', { replace: true });
     }
-  }, []); // Run once on initial mount only!
+  }, [checkoutItems.length, navigate]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function validate() {
     if (currentMethod === 'card') {

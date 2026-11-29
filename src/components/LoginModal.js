@@ -23,7 +23,7 @@ export default function LoginModal() {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = originalOverflow;
     };
-  }, [loginModalOpen, isModalGate]);
+  }, [loginModalOpen, isModalGate, handleDismiss]);
 
   if (!loginModalOpen) return null;
 
