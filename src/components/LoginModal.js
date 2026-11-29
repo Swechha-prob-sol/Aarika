@@ -1,10 +1,17 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginModal() {
   const { loginModalOpen, isModalGate, hideLoginModal } = useAuth();
   const navigate = useNavigate();
+
+  const handleDismiss = useCallback(() => {
+    hideLoginModal();
+    if (isModalGate) {
+      navigate('/', { replace: true });
+    }
+  }, [hideLoginModal, isModalGate, navigate]);
 
   useEffect(() => {
     if (!loginModalOpen) return;
@@ -26,13 +33,6 @@ export default function LoginModal() {
   }, [loginModalOpen, isModalGate, handleDismiss]);
 
   if (!loginModalOpen) return null;
-
-  function handleDismiss() {
-    hideLoginModal();
-    if (isModalGate) {
-      navigate('/', { replace: true });
-    }
-  }
 
   function handleLogin() {
     hideLoginModal();
