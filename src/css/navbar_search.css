@@ -1,5 +1,4 @@
-/* Aarika Global Navbar Search Modal Overlay Styles */
-/* Scoped purely to the search popup so it never affects page layouts */
+/* navbar search overlay popup ke styles (alag rakha hai taaki kisi page ki css na bigde) */
 
 .nav-search-overlay {
     position: fixed;
@@ -180,7 +179,7 @@
     font-weight: 700;
 }
 
-/* Mobile Responsiveness for Search Modal */
+/* mobile screen pe search popup adjustments */
 @media (max-width: 600px) {
     .nav-search-overlay {
         padding: 4.5rem 0.85rem 1.5rem !important;
@@ -245,7 +244,7 @@
     }
 }
 
-/* Global Aarika Toast Notification */
+/* global toast notification box */
 .aarika-toast {
     position: fixed;
     bottom: 30px;
@@ -278,26 +277,26 @@
     }
 }
 
-/* Cart Count Badge */
+/* cart icon ke upar item count badge */
 .cart-count-badge {
-    position: relative;
-    top: -8px;
-    left: -4px;
-    background: #c59b5f;
-    color: #112c1b;
-    font-size: 0.7rem;
-    font-weight: 700;
-    min-width: 16px;
-    height: 16px;
-    line-height: 16px;
-    border-radius: 50%;
-    text-align: center;
-    padding: 0 3px;
-    display: inline-block;
-    vertical-align: top;
+  position: relative;
+  top: -8px;
+  left: -4px;
+  background: #c59b5f;
+  color: #112c1b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  line-height: 16px;
+  border-radius: 50%;
+  text-align: center;
+  padding: 0 3px;
+  display: inline-block;
+  vertical-align: top;
 }
 
-/* Wishlist Count Badge - Pinkish-red background with white numbers */
+/* wishlist count badge (pinkish-red circle) */
 .wishlist-count-badge {
     position: relative;
     top: -8px;

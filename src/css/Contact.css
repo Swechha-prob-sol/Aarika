@@ -67,9 +67,7 @@ a {
     display: none;
 }
 
-/* ============================================================
-   TOP BANNER + NAVBAR
-   ============================================================ */
+/* upar wali banner patti aur navbar */
 
 .top-banner {
     background: var(--nav-green-2);
@@ -229,11 +227,7 @@ a {
     background: currentColor;
 }
 
-/* ============================================================
-   MOBILE TOP NAVIGATION
-   Hidden by default; enabled only at <= 767px, where it fully
-   replaces .top-banner + .site-header.
-   ============================================================ */
+/* mobile top navbar, sirf chhoti screen pe dikhta hai */
 .mobile-navbar {
     display: none;
 }
@@ -269,27 +263,7 @@ a {
     display: none;
 }
 
-/* Full-width dropdown, anchored between the fixed top navbar
-   (~97px) and the fixed bottom nav (~84px), no JS, no vh/dvh, no
-   height/max-height animation.
-
-   Deliberately NOT done as `top: 97px; bottom: 84px;` (which
-   asks the browser to solve height = containingBlockHeight - 97
-   - 84). On Android Chrome that containingBlockHeight can lag
-   behind the address bar's real-time show/hide, so that solved
-   height is briefly wrong -- a gap above the bottom nav that
-   snaps shut once the browser catches up (exactly the bug this
-   replaces).
-
-   Instead this uses `bottom: 0`, the same anchor the already-solid
-   .bottom-nav uses -- a single edge position, not a height solved
-   from two opposing offsets -- and reserves the bottom nav's
-   height as inner padding. The box still technically extends the
-   full 84px behind .bottom-nav, but that sliver is opaque and
-   z-indexed above us, so it's never seen; the *content* (the
-   links, via space-between below) ends exactly at .bottom-nav's
-   top edge. Visibility is toggled with opacity + transform only,
-   so nothing here is ever size-animated. */
+/* full-width dropdown top navbar aur bottom nav ke beech fix kiya hai, bottom:0 use kiya kyunki top+bottom ek saath dene par mobile chrome height bug kar deta hai */
 .mobile-navbar .mobile-menu-panel {
     display: flex !important;
     flex-direction: column;
@@ -334,10 +308,7 @@ a {
     border-bottom: 1px solid rgba(197, 155, 95, 0.08);
 }
 
-/* This row's bottom border is now the dropdown's actual visible
-   terminus (it sits right above .bottom-nav), so -- unlike before,
-   when the panel's own border-bottom served that purpose -- it
-   keeps its divider instead of losing it. */
+/* last row ka border hi dropdown ka bottom divider ban jaata hai */
 
 .mobile-navbar .mobile-menu-panel li a {
     display: flex;
@@ -396,9 +367,7 @@ a {
     color: var(--gold);
 }
 
-/* ============================================================
-   BOTTOM NAVIGATION 
-   ============================================================ */
+/* mobile bottom navigation bar */
 .bottom-nav {
     display: none;
     justify-content: space-around;
@@ -446,9 +415,7 @@ a {
     font-size: 1.4rem;
 }
 
-/* ============================================================
-   MAIN CONTACT PAGE
-   ============================================================ */
+/* main contact page styling */
 
 main {
     background:
@@ -710,9 +677,7 @@ main {
     font-size: 0.77rem;
 }
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
+/* footer wala section */
 
 .footer-wrapper {
     background: var(--nav-green);
@@ -779,7 +744,7 @@ main {
 }
 
 .social-icons a:hover {
-    color: var(--gold); /* Or #c59b5f */
+    color: var(--gold); /* gold shade #c59b5f */
    
 }
 
@@ -888,9 +853,7 @@ main {
     font-size: 0.78rem;
 }
 
-/* ============================================================
-   1024px adjustment
-   ============================================================ */
+/* 1024px tablet adjustment */
 
 @media (max-width: 1024px) {
     .nav-container {
@@ -924,10 +887,7 @@ main {
     }
 }
 
-/* ============================================================
-   MOBILE: 320px–767px
-   Tablet/desktop layout begins at 768px.
-   ============================================================ */
+/* mobile layout (320px se 767px tak) */
 
 @media (min-width: 320px) and (max-width: 767px) {
 
@@ -1138,7 +1098,7 @@ main {
     }
 }
 
-/* Slightly tighter mobile-nav spacing for narrow phones. */
+/* chhoti phones ke liye thoda aur compact spacing */
 @media (max-width: 480px) {
     .mobile-navbar {
         gap: 0.35rem;
@@ -1155,7 +1115,7 @@ main {
     }
 }
 
-/* Extra-tight phones: keep the page at the safe 320px floor. */
+/* 320px minimum width floor */
 @media (max-width: 319px) {
     html,
     body {
@@ -1163,9 +1123,7 @@ main {
     }
 }
 
-/* ============================================================
-   768px+ = desktop/tablet state
-   ============================================================ */
+/* 768px se upar hamburger button hide ho jaata hai */
 
 @media (min-width: 768px) {
     .mobile-menu-button {

@@ -12,7 +12,7 @@ export default function ProductCard({ product }) {
 
   const name = product.name || product.title || 'Product';
   
-  // Format price
+  // kabhi price number aati hai aur kabhi string with ₹ sign, toh pehle clean number nikaal rahe hain
   let numPrice = 0;
   if (typeof product.price === 'number') {
     numPrice = product.price;
@@ -35,16 +35,16 @@ export default function ProductCard({ product }) {
 
   const inWishlist = isInWishlist(name, selectedSize);
 
-  // Normalize image src
+  // purane pages mein ./photos ya ../photos likha tha, sabko /photos/ format mein set kar rahe hain
   let imgSrc = product.image || '';
   if (imgSrc.startsWith('./photos/')) {
-    imgSrc = '/photos/' + imgSrc.replace('./photos/', '');
+     imgSrc = '/photos/' + imgSrc.replace('./photos/', '');
   } else if (imgSrc.startsWith('../photos/')) {
-    imgSrc = '/photos/' + imgSrc.replace('../photos/', '');
+     imgSrc = '/photos/' + imgSrc.replace('../photos/', '');
   } else if (imgSrc.startsWith('photos/')) {
-    imgSrc = '/photos/' + imgSrc.replace('photos/', '');
+     imgSrc = '/photos/' + imgSrc.replace('photos/', '');
   } else if (!imgSrc.startsWith('/')) {
-    imgSrc = '/' + imgSrc;
+     imgSrc = '/' + imgSrc;
   }
 
   function handleAddToCart() {

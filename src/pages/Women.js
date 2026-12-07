@@ -99,7 +99,7 @@ export default function Women() {
 
   return (
     <div className="women-page">
-      {/* HERO */}
+      {/* women page hero banner */}
       <div className="hero1">
         <img src="/photos/womenherosection1.png" alt="Natural Fashion" />
         <div className="hero-content">
@@ -115,7 +115,7 @@ export default function Women() {
         </div>
       </div>
 
-      {/* CATEGORIES */}
+      {/* categories grid */}
       <section className="section" id="categories">
         <h2 className="section-title">SHOP BY CATEGORY</h2>
         <div className="categories">
@@ -146,17 +146,17 @@ export default function Women() {
         </div>
       </section>
 
-      {/* BEST SELLERS */}
+      {/* women best sellers */}
       <section className="section products-section">
-        <h2 className="section-title">BEST SELLERS</h2>
-        <div className="products">
-          {bestSellers.map(p => (
-            <ProductCard key={p.name} product={p} />
-          ))}
-        </div>
+         <h2 className="section-title">BEST SELLERS</h2>
+         <div className="products">
+           {bestSellers.map(p => (
+             <ProductCard key={p.name} product={p} />
+           ))}
+         </div>
       </section>
 
-      {/* OCCASIONS */}
+      {/* occasion wise outfits */}
       <section className="section">
         <h2 className="section-title">SHOP BY OCCASION</h2>
         <div className="occasions">
@@ -187,7 +187,7 @@ export default function Women() {
         </div>
       </section>
 
-      {/* COLLECTION */}
+      {/* beech wala collection promo banner */}
       <section className="collection">
         <img src="/photos/collection.png" alt="New Collection" />
         <div className="collection-text">
@@ -203,7 +203,7 @@ export default function Women() {
         </div>
       </section>
 
-      {/* TRENDING */}
+      {/* trending products row */}
       <section className="section">
         <h2 className="section-title">TRENDING STYLES</h2>
         <div className="leaf-line">Loved by You</div>
@@ -214,7 +214,7 @@ export default function Women() {
         </div>
       </section>
 
-      {/* STYLE INSPIRATION */}
+      {/* neeche style inspiration cards */}
       <section className="section inspiration-section">
         <h2 className="section-title">STYLE INSPIRATION</h2>
         <div className="inspiration">

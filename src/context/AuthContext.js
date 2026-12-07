@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState } from 'react';
 
 const AuthContext = createContext(null);
 
+// abhi backend connect nahi hai toh poora auth localStorage pe hi chalaya hai
 const USERS_KEY = 'aarika_users';
 const SESSION_KEY = 'aarika_current_user';
 
@@ -9,7 +10,8 @@ function getUsers() {
   try {
     return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
   } catch {
-    return [];
+     // agar storage mein kuch corrupted JSON pada ho toh crash na ho
+     return [];
   }
 }
 
@@ -22,6 +24,7 @@ function getCurrentEmail() {
 }
 
 export function AuthProvider({ children }) {
+  // page refresh hone par bhi user logged-in rehna chahiye isliye initial state storage se uthayi hai
   const [currentUser, setCurrentUser] = useState(() => {
     const email = getCurrentEmail();
     if (!email) return null;
@@ -40,6 +43,7 @@ export function AuthProvider({ children }) {
     setLoginModalOpen(false);
   }
 
+  // har user ka cart aur wishlist alag key mein save karte hain email ke basis pe
   function cartKey() {
     const email = getCurrentEmail();
     return email ? 'aarika_cart_' + email : 'aarika_cart_guest';
@@ -56,10 +60,11 @@ export function AuthProvider({ children }) {
     if (!user) return 'Incorrect email or password. Please try again.';
     localStorage.setItem(SESSION_KEY, email);
     setCurrentUser(user);
-    return null; // null means success
+    return null; // null return kiya matlab sab theek hai, koi error message nahi bhejna
   }
 
   function signup(data) {
+    // basic form checks yahin pe kar liye taaki galat data save na ho
     if (!data.username) return 'Please enter a username.';
     if (!data.email || !data.email.includes('@')) return 'Please enter a valid email address.';
     if (!data.password || data.password.length < 6) return 'Password must be at least 6 characters.';
@@ -90,6 +95,7 @@ export function AuthProvider({ children }) {
     setCurrentUser(null);
   }
 
+  // MyAccount page se profile field update karne ke liye helper
   function updateUser(key, value) {
     const users = getUsers();
     const email = getCurrentEmail();

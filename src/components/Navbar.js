@@ -12,27 +12,28 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   function handleSearchClick(e) {
-    e.preventDefault();
-    setSearchOpen(true);
+     e.preventDefault();
+     setSearchOpen(true);
   }
 
+  // protected icons pe click karne se pehle check kar rahe hain user logged-in hai ya nahi
   function handleProtectedClick(e, path) {
-    if (!currentUser) {
-      e.preventDefault();
-      showLoginModal(false);
-    } else if (path) {
-      navigate(path);
-    }
+     if (!currentUser) {
+       e.preventDefault();
+       showLoginModal(false);
+     } else if (path) {
+       navigate(path);
+     }
   }
 
   return (
     <>
-      {/* Top Banner */}
+      {/* upar wali free shipping patti */}
       <div className="top-banner">
         <p>Free Shipping on all orders above ₹999 | Easy 7 Days Returns</p>
       </div>
 
-      {/* Navbar */}
+      {/* main top navbar */}
       <nav className="navbar">
         <div className="nav-container">
           <div className="logo">
@@ -103,7 +104,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Instant Search Overlay */}
+      {/* search icon dabane pe upar khulne wala overlay */}
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );

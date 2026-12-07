@@ -1,8 +1,7 @@
-// Aarika Product Metadata Catalog
-// Contains metadata for all store products with categories, tags, prices, sizes, and images
+// saare store ke products ka data yahin ek array mein daal diya hai (abhi API nahi hai)
 
 const AARIKA_PRODUCTS = [
-    // --- TUNICS ---
+    // tunics wale items
     {
         id: "tunic-1",
         title: "Embroidered Floral Tunic",
@@ -40,7 +39,7 @@ const AARIKA_PRODUCTS = [
         description: "Sophisticated everyday linen tunic designed for effortless comfort and timeless style."
     },
 
-    // --- TOPS ---
+    // tops section
     {
         id: "top-1",
         title: "Leaf Print Top",
@@ -78,7 +77,7 @@ const AARIKA_PRODUCTS = [
         description: "Handcrafted detailing elevates this relaxed-fit everyday blouse, perfect for work or casual weekends."
     },
 
-    // --- KURTA SETS ---
+    // kurta sets yahan se
     {
         id: "kurta-set-1",
         title: "Ivy Kurta Set",
@@ -128,7 +127,7 @@ const AARIKA_PRODUCTS = [
         description: "Special seasonal discount on our best-selling earth-toned embroidered kurta set."
     },
 
-    // --- KURTIS ---
+    // kurtis wala data
     {
         id: "kurti-1",
         title: "Olive Green Kurti",
@@ -178,7 +177,7 @@ const AARIKA_PRODUCTS = [
         description: "Flattering A-line flair with handcrafted buttons and classic wooden print motifs."
     },
 
-    // --- DRESSES ---
+    // dresses ka collection
     {
         id: "dress-1",
         title: "Meadow Maxi Dress",
@@ -252,7 +251,7 @@ const AARIKA_PRODUCTS = [
         description: "Deep emerald foliage print on lightweight modal cotton with front button placket."
     },
 
-    // --- SAREES ---
+    // sarees wale items
     {
         id: "saree-1",
         title: "Banarasi Silk Saree",
@@ -278,7 +277,7 @@ const AARIKA_PRODUCTS = [
         description: "Light-as-air handwoven Chanderi cotton-silk saree featuring traditional buti motifs."
     },
 
-    // --- MEN'S COLLECTION ---
+    // men's wear yahan se shuru
     {
         id: "men-1",
         title: "Men's Classic Linen Shirt",
@@ -328,7 +327,7 @@ const AARIKA_PRODUCTS = [
         description: "Versatile four-way stretch cotton chinos engineered for all-day comfort and sharp styling."
     },
 
-    // --- KIDS COLLECTION ---
+    // kids ke kapde
     {
         id: "kids-1",
         title: "Kids Festive Kurta Set",
@@ -379,42 +378,42 @@ const AARIKA_PRODUCTS = [
     }
 ];
 
-// Helper: search products with smart stemming & plural handling
+// search ka jugaad: user plural likhe ("kurtis", "tops") tab bhi singular match ho jaana chahiye
 function searchProducts(query, categoryFilter = "All") {
     if (!query) query = "";
     
-    // Normalize query
+    // extra spaces aur capital letters hata rahe hain
     const cleaned = query.trim().toLowerCase();
     
-    // Handle stemming: e.g. "tunics" -> "tunic", "kurtis" -> "kurti", "tops" -> "top", "sets" -> "set"
+    // har word ko alag karke check karenge
     const terms = cleaned.split(/\s+/).filter(Boolean);
 
     return AARIKA_PRODUCTS.filter(product => {
-        // Category filter check
+        // agar koi specific category chip select hai toh pehle wahi filter karo
         if (categoryFilter && categoryFilter !== "All") {
             if (product.category.toLowerCase() !== categoryFilter.toLowerCase()) {
                 return false;
             }
         }
 
-        // If no search query, return all in category
+        // search box khaali hai toh us category ke saare items dikha do
         if (terms.length === 0) return true;
 
-        // Searchable text corpus
+        // title, category, description aur tags sab pe search chalega
         const titleText = product.title.toLowerCase();
         const catText = product.category.toLowerCase();
         const descText = (product.description || "").toLowerCase();
         const tags = (product.tags || []).map(t => t.toLowerCase());
 
         return terms.every(term => {
-            // Base term and variants (strip plural s/es/ies)
+            // plural se singular nikaalne ka basic logic (s/es/ies hata ke variants bana rahe hain)
             const variants = [term];
             if (term.endsWith("ies")) variants.push(term.slice(0, -3) + "y", term.slice(0, -3) + "i");
             if (term.endsWith("es")) variants.push(term.slice(0, -2));
             if (term.endsWith("s")) variants.push(term.slice(0, -1));
             if (term.endsWith("'s")) variants.push(term.slice(0, -2));
 
-            // Helper to match string with word boundary for short tokens like 'men'
+            // 'men' search karne par 'women' match na ho jaye isliye word boundary lagani padi
             const matchesText = (target, v) => {
                 if (!target) return false;
                 if (v === "men" || v === "man") {
@@ -423,7 +422,7 @@ function searchProducts(query, categoryFilter = "All") {
                 return target.includes(v);
             };
 
-            // Check if any variant matches
+            // kisi bhi ek variant se match mil gaya toh product dikha denge
             return variants.some(v => {
                 if (matchesText(titleText, v)) return true;
                 if (matchesText(catText, v)) return true;

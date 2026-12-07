@@ -7,7 +7,7 @@ export default function Wishlist() {
 
   return (
     <div className="wishlist-page">
-      {/* Hero Section */}
+      {/* wishlist page ka top hero */}
       <section className="wishlist-hero">
         <div className="wishlist-hero-content">
           <p className="eyebrow">SAVED FOR LATER</p>
@@ -17,19 +17,19 @@ export default function Wishlist() {
         </div>
       </section>
 
-      {/* Section Header */}
+      {/* kitne items saved hain uska count */}
       <div className="section-header">
-        <p className="section-subtitle" id="wl-count">
-          {wishlist.length} {wishlist.length === 1 ? 'ITEM SAVED' : 'ITEMS SAVED'}
-        </p>
-        <div className="separator">
-          <span></span>
-          <div className="diamond"></div>
-          <span></span>
-        </div>
+         <p className="section-subtitle" id="wl-count">
+           {wishlist.length} {wishlist.length === 1 ? 'ITEM SAVED' : 'ITEMS SAVED'}
+         </p>
+         <div className="separator">
+           <span></span>
+           <div className="diamond"></div>
+           <span></span>
+         </div>
       </div>
 
-      {/* Product Grid */}
+      {/* saved items ka grid (khaali ho toh empty state dikhta hai) */}
       <section className="wishlist-products">
         <div className="wishlist-grid" id="wishlist-grid">
           {wishlist.length === 0 ? (

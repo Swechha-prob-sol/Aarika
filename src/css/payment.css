@@ -19,3 +19,4 @@
 .page{margin-top:0;padding-top:34px}@media(max-width:760px){.page{margin-top:0;padding-top:20px}}
 @media(max-width:1050px){.method-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.method:nth-child(-n+3){grid-column:span 2}.method:nth-child(n+4){grid-column:span 3}}
 @media(max-width:360px){.method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.method:nth-child(n){grid-column:auto}.method:last-child{grid-column:span 2}}
+/* checkout page ki css minified hi rakhi hai */

@@ -18,7 +18,7 @@ export default function Search() {
 
   const categories = ["All", "Tunics", "Tops", "Kurta Sets", "Kurtis", "Dresses", "Sarees", "Men", "Kids"];
 
-  // Sync state to URL search params
+  // search query aur category ko URL mein sync rakh rahe hain taaki refresh karne par reset na ho
   useEffect(() => {
     const params = {};
     if (query.trim()) params.q = query.trim();
@@ -26,6 +26,7 @@ export default function Search() {
     setSearchParams(params, { replace: true });
   }, [query, activeCategory, setSearchParams]);
 
+  // sort ya filter change hone par dubara array sort karta hai
   const filteredProducts = useMemo(() => {
     let list = searchProducts(query, activeCategory);
     if (sortBy === 'price-asc') {
@@ -39,22 +40,22 @@ export default function Search() {
   }, [query, activeCategory, sortBy]);
 
   function handleSizeSelect(productId, size) {
-    setSelectedSizes(prev => ({ ...prev, [productId]: size }));
+     setSelectedSizes(prev => ({ ...prev, [productId]: size }));
   }
 
   function handleAddToCart(product) {
-    const chosenSize = selectedSizes[product.id] || (product.sizes ? product.sizes[0] : 'M');
-    addToCart({
-      name: product.title,
-      price: product.price,
-      category: product.category,
-      image: product.image,
-    }, chosenSize);
+     const chosenSize = selectedSizes[product.id] || (product.sizes ? product.sizes[0] : 'M');
+     addToCart({
+       name: product.title,
+       price: product.price,
+       category: product.category,
+       image: product.image,
+     }, chosenSize);
 
-    setAddedMap(prev => ({ ...prev, [product.id]: true }));
-    setTimeout(() => {
-      setAddedMap(prev => ({ ...prev, [product.id]: false }));
-    }, 1500);
+     setAddedMap(prev => ({ ...prev, [product.id]: true }));
+     setTimeout(() => {
+       setAddedMap(prev => ({ ...prev, [product.id]: false }));
+     }, 1500);
   }
 
   function handleWishlistToggle(product) {
@@ -69,13 +70,13 @@ export default function Search() {
 
   return (
     <div className="search-page-wrapper">
-      {/* Search Header Hero */}
+      {/* upar search heading aur bar */}
       <section className="search-header-hero">
         <p className="search-hero-eyebrow">Aarika Discovery Collection</p>
         <h1 className="search-hero-title">Find Your Perfect Style</h1>
         <div className="search-gold-divider"></div>
 
-        {/* Search Bar Form */}
+        {/* main search input */}
         <div className="search-bar-container">
           <div className="search-input-wrap">
             <span className="search-input-icon">🔍</span>
@@ -99,7 +100,7 @@ export default function Search() {
           </div>
         </div>
 
-        {/* Category Chips */}
+        {/* category filter chips */}
         <div className="search-categories-bar">
           {categories.map(cat => (
             <button
@@ -113,7 +114,7 @@ export default function Search() {
         </div>
       </section>
 
-      {/* Results summary bar & Sort */}
+      {/* kitne results mile aur sort select bar */}
       <div className="results-info-container">
         <div className="results-count-text">
           {query.trim() ? (
@@ -129,7 +130,7 @@ export default function Search() {
           )}
         </div>
 
-        {/* Sort Dropdown */}
+        {/* sorting dropdown */}
         <div className="sort-container">
           <span className="sort-label">Sort by:</span>
           <select
@@ -145,7 +146,7 @@ export default function Search() {
         </div>
       </div>
 
-      {/* Products Grid or Empty State */}
+      {/* products mile toh grid dikhao warna empty state */}
       {filteredProducts.length > 0 ? (
         <div className="products-grid">
           {filteredProducts.map(product => {

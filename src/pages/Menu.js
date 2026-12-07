@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+// mobile bottom nav se 'Menu' dabane par ye categories list page khulta hai
 export default function Menu() {
   const navigate = useNavigate();
 
@@ -14,7 +15,7 @@ export default function Menu() {
       padding: '20px',
       fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
     }}>
-      <div className="menu-modal" style={{
+       <div className="menu-modal" style={{
         background: '#ffffff',
         width: '100%',
         maxWidth: '400px',

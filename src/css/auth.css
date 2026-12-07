@@ -1,23 +1,20 @@
-
-/* ---------------------------------------------------------
-   1. Variables
-   --------------------------------------------------------- */
+/* auth pages ke color/font variables */
 :root {
-  /* Greens */
+  /* green shades */
   --color-green-900: #26341c;
   --color-green-800: #2f4021;
   --color-green-800-hover: #232f18;
 
-  /* Gold accent */
+  /* gold accent */
   --color-gold: #ad8f57;
 
-  /* Neutrals */
+  /* background aur borders */
   --color-cream: #f7f2e9;
   --color-card-bg: #fffdf9;
   --color-border: #e4ddcd;
   --color-border-focus: #b9ab86;
 
-  /* Text */
+  /* text colors */
   --color-text-heading: #232a1c;
   --color-text-body: #74786a;
   --color-text-label: #363a2f;
@@ -25,15 +22,15 @@
   --color-icon: #8d8f7f;
   --color-link: var(--color-green-800);
 
-  /* Radius */
+  /* border radius */
   --radius-card: 22px;
   --radius-input: 10px;
   --radius-button: 10px;
 
-  /* Shadow */
+  /* card shadow */
   --shadow-card: 0 24px 60px -16px rgba(35, 41, 27, 0.22), 0 4px 14px -6px rgba(35, 41, 27, 0.08);
 
-  /* Spacing */
+  /* spacing tokens */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -41,14 +38,12 @@
   --space-xl: 32px;
   --space-2xl: 44px;
 
-  /* Fonts */
+  /* fonts */
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* ---------------------------------------------------------
-   2. Reset / Base
-   --------------------------------------------------------- */
+/* basic reset */
 *,
 *::before,
 *::after {
@@ -78,9 +73,7 @@ body {
   color: inherit;
 }
 
-/* ---------------------------------------------------------
-   3. Page / Background
-   --------------------------------------------------------- */
+/* page background image */
 .auth-page {
   min-height: 100vh;
   background-color: var(--color-cream);
@@ -90,8 +83,7 @@ body {
   background-size: cover;
 }
 
-/* background-attachment: fixed is skipped on small screens on purpose —
-   it is unreliable on mobile Safari and the signup form can scroll there */
+/* chhoti screen pe background-attachment: fixed nahi lagaya kyunki mobile browser pe scroll atak jaata hai */
 @media (min-width: 700px) {
   .auth-page {
     background-attachment: fixed;
@@ -106,9 +98,7 @@ body {
   padding: var(--space-lg) var(--space-md);
 }
 
-/* ---------------------------------------------------------
-   4. Authentication Card
-   --------------------------------------------------------- */
+/* beech wala login/signup card */
 .authentication-card {
   width: 100%;
   max-width: 400px;
@@ -118,9 +108,7 @@ body {
   padding: var(--space-xl) var(--space-lg);
 }
 
-/* ---------------------------------------------------------
-   5. Logo
-   --------------------------------------------------------- */
+/* card ke upar logo */
 .auth-logo {
   width: 84px;
   height: auto;
@@ -128,9 +116,7 @@ body {
   border-radius: 12px;
 }
 
-/* ---------------------------------------------------------
-   6. Typography
-   --------------------------------------------------------- */
+/* heading aur subtext */
 .auth-heading {
   font-family: var(--font-serif);
   font-weight: 600;
@@ -148,9 +134,7 @@ body {
   margin: 0 0 var(--space-xl);
 }
 
-/* ---------------------------------------------------------
-   7. Form Layout
-   --------------------------------------------------------- */
+/* form fields layout */
 .auth-form {
   display: flex;
   flex-direction: column;
@@ -191,9 +175,7 @@ body {
   display: none;
 }
 
-/* ---------------------------------------------------------
-   8. Inputs
-   --------------------------------------------------------- */
+/* input box aur focus ring */
 .input-wrapper {
   position: relative;
   display: flex;
@@ -226,9 +208,7 @@ body {
   padding-right: 40px;
 }
 
-/* ---------------------------------------------------------
-   9. Icons
-   --------------------------------------------------------- */
+/* input icons aur password eye toggle */
 .input-icon {
   position: absolute;
   left: 13px;
@@ -275,9 +255,7 @@ body {
   outline-offset: 2px;
 }
 
-/* ---------------------------------------------------------
-   10. Buttons
-   --------------------------------------------------------- */
+/* submit button */
 .auth-button {
   width: 100%;
   height: 50px;
@@ -302,9 +280,7 @@ body {
   outline-offset: 2px;
 }
 
-/* ---------------------------------------------------------
-   11. Links
-   --------------------------------------------------------- */
+/* neeche login/signup switch link */
 .account-switch {
   text-align: center;
   font-size: 13.5px;
@@ -322,9 +298,7 @@ body {
   text-decoration: underline;
 }
 
-/* ---------------------------------------------------------
-   12. Responsive / Mobile Styles
-   --------------------------------------------------------- */
+/* tablet aur desktop layout adjustments */
 @media (min-width: 700px) {
   .authentication-card {
     max-width: 460px;
@@ -344,7 +318,7 @@ body {
     margin-bottom: var(--space-2xl);
   }
 
-  /* Signup page: username / age share a row on desktop */
+  /* signup mein desktop pe username aur age ek hi row mein rakhe hain */
   .authentication-card--wide {
     max-width: 560px;
   }
@@ -365,17 +339,13 @@ body {
   }
 }
 
-/* ---------------------------------------------------------
-   13. Required Field Indicator
-   --------------------------------------------------------- */
-.form-group:has(input[required]) > label::before {
+/* required fields ke aage red star */
+.form-group:has(input[required])>label::before {
   content: "* ";
   color: #a13a3a;
 }
 
-/* ---------------------------------------------------------
-   14. Form Error Messages
-   --------------------------------------------------------- */
+/* form validation error box */
 .form-error {
   background: #fdf2f2;
   color: #9c2b2b;
@@ -390,4 +360,4 @@ body {
 
 .form-error[hidden] {
   display: none !important;
-}
+}

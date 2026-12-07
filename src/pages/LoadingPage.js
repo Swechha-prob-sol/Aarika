@@ -1,14 +1,15 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+// 3 second ki intro loading screen, uske baad seedha home page pe redirect karta hai
 export default function LoadingPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      navigate('/');
-    }, 3000);
-    return () => clearTimeout(timer);
+     const timer = setTimeout(() => {
+       navigate('/');
+     }, 3000);
+     return () => clearTimeout(timer);
   }, [navigate]);
 
   return (

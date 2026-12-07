@@ -19,16 +19,18 @@ export default function MyAccount() {
     setTimeout(() => setToast(''), 2200);
   }
 
+  // jis field pe Edit dabaya hai usi ka state open karte hain
   function startEditing(field, currentVal) {
     setEditField(field);
     setErr('');
     if (field === 'password') {
-      setPwd({ cur: '', new: '', cfm: '' });
+       setPwd({ cur: '', new: '', cfm: '' });
     } else {
-      setVal(currentVal || '');
+       setVal(currentVal || '');
     }
   }
 
+  // password change mein purana password verify karna zaroori hai, phone 10 digit hona chahiye
   function handleSave() {
     setErr('');
     if (editField === 'password') {
@@ -71,7 +73,7 @@ export default function MyAccount() {
 
   return (
     <div className="account-page-wrapper">
-      {/* Icon sprite */}
+      {/* chhote svg icons ke liye hidden sprite, baar baar repeat na karna pade */}
       <svg style={{ display: 'none' }} aria-hidden="true">
         <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></symbol>
         <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" /></symbol>
@@ -105,7 +107,7 @@ export default function MyAccount() {
           </section>
 
           <section className="field-group" aria-label="Account details">
-            {/* Username */}
+            {/* username edit karne wali row */}
             <div className="field-row">
               <svg className="icon field-icon"><use href="#i-user" /></svg>
               <div className="field-text">
@@ -139,7 +141,7 @@ export default function MyAccount() {
               )}
             </div>
 
-            {/* Age */}
+            {/* age wali row */}
             <div className="field-row">
               <svg className="icon field-icon"><use href="#i-calendar" /></svg>
               <div className="field-text">
@@ -173,7 +175,7 @@ export default function MyAccount() {
               )}
             </div>
 
-            {/* Phone */}
+            {/* phone number (sirf 10 digits allow kiye hain) */}
             <div className="field-row">
               <svg className="icon field-icon"><use href="#i-phone" /></svg>
               <div className="field-text">
@@ -208,7 +210,7 @@ export default function MyAccount() {
               )}
             </div>
 
-            {/* Address */}
+            {/* delivery address edit row */}
             <div className="field-row">
               <svg className="icon field-icon"><use href="#i-pin" /></svg>
               <div className="field-text">
@@ -242,7 +244,7 @@ export default function MyAccount() {
               )}
             </div>
 
-            {/* Password */}
+            {/* password change row */}
             <div className="field-row">
               <svg className="icon field-icon"><use href="#i-lock" /></svg>
               <div className="field-text">

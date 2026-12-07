@@ -17,7 +17,7 @@ body {
     color: #333333;
     min-height: 100vh;
     padding-bottom: 0;
-    /* Offset for fixed top-banner (~34px) + fixed navbar (~81px) + breathing space */
+    /* upar fixed banner aur navbar ki wajah se body ko neeche push karna pada */
     padding-top: 125px !important;
 }
 
@@ -43,7 +43,7 @@ body.no-navbar {
     background: #0b1c11;
     padding: 0.8rem 2rem;
     position: fixed;
-    top: 34px;  /* Height of the top-banner */
+    top: 34px; /* upar wale banner ki height ke barabar offset */
     left: 0;
     width: 100%;
     z-index: 1000;
@@ -67,9 +67,7 @@ body.no-navbar {
     flex: 1;
 }
 
-/* -------------------------------------------------------
-   Menu icon & hamburger — only ☰ icon hidden on desktop
-------------------------------------------------------- */
+/* menu icon container — desktop pe hamburger chhupate hain */
 .menu-icon {
     position: relative;
     cursor: default;
@@ -79,7 +77,7 @@ body.no-navbar {
     align-items: center;
 }
 
-/* Hide the ☰ character on desktop */
+/* desktop view mein ☰ icon nahi dikhna chahiye */
 .hamburger {
     padding: 0.5rem;
     display: none;
@@ -92,9 +90,7 @@ body.no-navbar {
     transform: scale(1.15);
 }
 
-/* -------------------------------------------------------
-   Logo
-------------------------------------------------------- */
+/* navbar brand logo */
 .logo {
     flex-shrink: 0;
     display: flex;
@@ -107,9 +103,7 @@ body.no-navbar {
     filter: brightness(0.66) saturate(0.9);
 }
 
-/* -------------------------------------------------------
-   Nav menu — desktop (default): horizontal row
-------------------------------------------------------- */
+/* desktop navigation links ek row mein */
 .nav-menu {
     display: flex;
     gap: 1.5rem;
@@ -150,12 +144,10 @@ body.no-navbar {
     width: 100%;
 }
 
-/* -------------------------------------------------------
-   Nav menu — mobile (≤ 767px): hamburger dropdown
-------------------------------------------------------- */
+/* mobile screen pe navbar aur dropdown menu */
 @media (max-width: 767px) {
     body {
-        padding-top: 95px !important;  /* Smaller header on mobile */
+        padding-top: 95px !important; /* mobile pe header thoda chhota hai */
     }
 
     body.no-navbar {
@@ -169,7 +161,7 @@ body.no-navbar {
 
     .navbar {
         padding: 0.5rem 0.8rem;
-        top: 28px;  /* Smaller top-banner on mobile */
+        top: 28px; /* chhoti screen pe top-banner height kam ho jaati hai */
     }
 
     .nav-container {
@@ -220,7 +212,7 @@ body.no-navbar {
         flex-direction: column;
         align-items: stretch;
         position: fixed;
-        top: 90px;  /* Matches reduced mobile header */
+        top: 90px; /* mobile header ke just neeche dropdown start ho */
         left: 0;
         right: 0;
         width: 100%;
@@ -356,7 +348,7 @@ body.no-navbar {
     margin-bottom: -2px;
 }
 
-/* Buttons are moved inside nav-menu, simplified */
+/* hero section styling */
 .hero {
     background: linear-gradient(rgba(11, 28, 17, 0.5), rgba(11, 28, 17, 0.5));
     background-size: cover;
@@ -487,16 +479,7 @@ body.no-navbar {
     }
 }
 
-/* =======================================================
-   MIDDLE SECTION START
-   Shared layout, Categories, Trending, Promo Banner,
-   Featured Products, Why Shop With Us
-======================================================= */
-
-/* -------------------------------------------------------
-   Shared section layout + headings
-   Reused by every middle section so spacing stays uniform.
-------------------------------------------------------- */
+/* home page ke beech wale sections ka common spacing aur headings */
 .categories,
 .trending-products,
 .promo-banner,
@@ -545,10 +528,7 @@ body.no-navbar {
     border-bottom-color: #c59b5f;
 }
 
-/* -------------------------------------------------------
-   Categories
-   Three image cards: Women / Men / Kids.
-------------------------------------------------------- */
+/* women, men, kids category cards */
 .category-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -577,7 +557,7 @@ body.no-navbar {
     transform: scale(1.05);
 }
 
-/* Dark gradient keeps the label readable on any image. */
+/* dark gradient neeche rakha hai taaki photo pe text saaf dikhe */
 .category-body {
     position: absolute;
     inset: auto 0 0 0;
@@ -604,10 +584,7 @@ body.no-navbar {
     color: #c59b5f;
 }
 
-/* -------------------------------------------------------
-   Product cards
-   Shared by Trending Products and Featured Products.
-------------------------------------------------------- */
+/* trending aur featured sections ke common product cards */
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -630,7 +607,7 @@ body.no-navbar {
     box-shadow: 0 12px 28px rgba(17, 44, 27, 0.12);
 }
 
-/* Fixed aspect ratio so images of any size stay consistent. */
+/* 3:4 aspect ratio fixed rakha hai taaki alag-alag photo sizes se layout na bigde */
 .product-media {
     position: relative;
     aspect-ratio: 3 / 4;
@@ -720,10 +697,7 @@ body.no-navbar {
     background: #1b432a;
 }
 
-/* -------------------------------------------------------
-   Promotional Banner
-   Image sits behind an overlay; swap the src to update.
-------------------------------------------------------- */
+/* beech wala promo banner (image ke upar text overlay) */
 .promo-banner {
     position: relative;
     border-radius: 14px;
@@ -778,9 +752,7 @@ body.no-navbar {
     transform: translateY(-2px);
 }
 
-/* -------------------------------------------------------
-   Why Shop With Us
-------------------------------------------------------- */
+/* why shop with us wale 4 cards */
 .why-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -808,9 +780,7 @@ body.no-navbar {
     color: #6b6b6b;
 }
 
-/* -------------------------------------------------------
-   Middle section responsive tweaks
-------------------------------------------------------- */
+/* chhoti screen pe middle sections ka spacing thoda kam */
 @media (max-width: 767px) {
 
     .categories,
@@ -821,7 +791,7 @@ body.no-navbar {
         margin: 3.5rem auto;
     }
 
-    /* Stack the "View All" link under the heading on small screens. */
+    /* mobile pe View All link heading ke neeche aa jaye */
     .section-link {
         position: static;
         display: inline-block;
@@ -844,9 +814,7 @@ body.no-navbar {
     }
 }
 
-/* =======================================================
-   MIDDLE SECTION END
-======================================================= */
+/* customer reviews section */
 
 .testimonials {
     max-width: 1200px;
@@ -961,17 +929,17 @@ body.no-navbar {
     width: 100%;
 }
 
-/* Left side: hamburger + icons */
+/* mobile pe left side: hamburger aur icons */
 .nav-left {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    /* space between hamburger and icons */
+    /* hamburger aur icons ke beech thoda gap */
 }
 
 .logo {
     margin: 0 auto;
-    /* center logo */
+    /* logo ko center mein rakhne ke liye */
     flex: none;
 }
 
@@ -980,7 +948,7 @@ body.no-navbar {
     align-items: center;
     gap: 0.8rem;
     order: 1;
-    /* keep icons right after hamburger */
+    /* icons hamburger ke baad hi aayen */
 }
 
 .mail-icon {
@@ -1327,19 +1295,19 @@ body.no-navbar {
     }
 }
 
-/* Bottom Navigation Bar - Hidden on laptop/desktop, shown only on mobile */
+/* bottom nav sirf mobile pe dikhana hai, desktop pe hide rahega */
 .bottom-nav {
-    display: none !important;
-    justify-content: space-around;
-    align-items: center;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: #0b1c11;
-    border-top: 1px solid rgba(197, 155, 95, 0.2);
-    padding: 0.6rem 0;
-    z-index: 9999;
+  display: none !important;
+  justify-content: space-around;
+  align-items: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #0b1c11;
+  border-top: 1px solid rgba(197, 155, 95, 0.2);
+  padding: 0.6rem 0;
+  z-index: 9999;
 }
 
 @media (max-width: 600px) {
@@ -1382,9 +1350,7 @@ body.no-navbar {
     }
 }
 
-/* ============================================================
-   Shared Product Card Styles (consistent across all pages)
-   ============================================================ */
+/* sab pages pe use hone wale product card styles */
 .product-card {
     background: #ffffff;
     border: 1px solid #e6e0d6;
@@ -1532,7 +1498,7 @@ body.no-navbar {
     .product-card { border-radius: 10px; }
 }
 
-/* Toast Notification (Consistent across all pages) */
+/* neeche corner wala toast popup */
 .aarika-toast {
     position: fixed;
     bottom: 30px;
