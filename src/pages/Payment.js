@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 
+// rupee formatting aur PDF text cleanup helpers (WinAnsi mein ₹ symbol support nahi hota isliye Rs. banaya)
 function money(n) {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(n) || 0);
 }
@@ -11,6 +12,7 @@ function pdfSafe(t) {
   return String(t ?? '').replace(/₹/g, 'Rs. ').replace(/[–—−]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[^\x20-\x7E]/g, '');
 }
 
+// bina kisi external PDF library ke raw PDF bytes manually bana rahe hain receipt download ke liye, isko mat chhedna
 function makePdfAsync(r) {
   return new Promise(function (resolve, reject) {
     setTimeout(function () {
@@ -24,6 +26,7 @@ function makePdfAsync(r) {
         const line = (g = 0.8) => page().push(`${g} G 0.6 w ${L} ${y} m ${R} ${y} l S`);
         const money_ = n => pdfSafe(money(n));
 
+        // upar receipt header aur order id
         text('AARIKA', L, 26, true, 0.08); y -= 16; text('Since 2026', L, 9, false, 0.4);
         textR('PAYMENT RECEIPT', R, 14, true); y -= 16; textR('Order ID: ' + r.orderId, R, 10); y -= 13;
         textR('Date: ' + r.date.toLocaleString('en-IN'), R, 9); y -= 12; line(); y -= 22;
@@ -65,6 +68,7 @@ function makePdfAsync(r) {
         text('For your security, card CVV, banking passwords/PINs/OTPs are never collected or printed, and account/card numbers are masked.', L, 8, false, 0.45); y -= 12;
         text('This is a computer-generated receipt and does not confirm a successful payment.', L, 8, false, 0.45);
 
+        // yahan se actual PDF objects aur xref byte offsets calculate ho rahe hain taaki browser file khol sake
         const objs = []; const add = s => { objs.push(s); return objs.length; };
         add('<< /Type /Catalog /Pages 2 0 R >>');
         add('PLACEHOLDER');
@@ -102,7 +106,7 @@ export default function Payment() {
   const [downloading, setDownloading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Snapshot cart items on entry so after clearCart() they are preserved for receipt and summary display
+  // cart items entry pe hi snapshot kar liye taaki clearCart() ke baad bhi receipt aur summary dikhe
   const [checkoutItems] = useState(() => {
     if (cart && cart.length > 0) return [...cart];
     try {
@@ -114,7 +118,7 @@ export default function Payment() {
     return [];
   });
 
-  // Form inputs
+  // har payment method ke form inputs ka state
   const [card, setCard] = useState({ number: '', exp: '', cvv: '', name: '' });
   const [upi, setUpi] = useState({ id: '', app: '' });
   const [wallet, setWallet] = useState({ provider: '', phone: currentUser?.phone || '' });
@@ -137,7 +141,7 @@ export default function Payment() {
   const shipping = 0;
   const total = Math.max(0, subtotal - discount + shipping);
 
-  // Only guard on initial mount. NEVER redirect if an order was placed or after cart was cleared on submit!
+  // sirf tab wapas bhejo jab bina checkout flag ke aur khaali cart se direct /payment khola jaye; order place hone ke baad redirect mat karna
   useEffect(() => {
     const isAllowed = sessionStorage.getItem('aarika_checkout_allowed') === 'true';
     if (!isAllowed && checkoutItems.length === 0) {
@@ -145,6 +149,7 @@ export default function Payment() {
     }
   }, [checkoutItems.length, navigate]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // selected payment option aur billing address ke hisaab se validation
   function validate() {
     if (currentMethod === 'card') {
       const cleanNum = card.number.replace(/\D/g, '');
@@ -217,23 +222,23 @@ export default function Payment() {
   }
 
   async function downloadReceipt() {
-    if (!lastReceipt) return;
-    setDownloading(true);
-    try {
-      const blob = await makePdfAsync(lastReceipt);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `AARIKA-Receipt-${lastReceipt.orderId}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
-    } catch {
-      alert('Could not generate the PDF. Please try again.');
-    } finally {
-      setDownloading(false);
-    }
+     if (!lastReceipt) return;
+     setDownloading(true);
+     try {
+       const blob = await makePdfAsync(lastReceipt);
+       const url = URL.createObjectURL(blob);
+       const a = document.createElement('a');
+       a.href = url;
+       a.download = `AARIKA-Receipt-${lastReceipt.orderId}.pdf`;
+       document.body.appendChild(a);
+       a.click();
+       a.remove();
+       setTimeout(() => URL.revokeObjectURL(url), 60000);
+     } catch {
+       alert('Could not generate the PDF. Please try again.');
+     } finally {
+       setDownloading(false);
+     }
   }
 
   return (
@@ -253,7 +258,7 @@ export default function Payment() {
         <div className="checkout-grid">
           <section className="panel payment-panel">
             <form id="checkoutForm" onSubmit={handleSubmit} noValidate>
-              {/* STEP 1: METHOD */}
+              {/* step 1: payment method choose karne ke buttons */}
               <section className="form-section">
                 <h2><span className="step">1</span> Choose Payment Method</h2>
                 <div className="method-grid" role="radiogroup" aria-label="Choose payment method">
@@ -336,7 +341,7 @@ export default function Payment() {
                 </div>
               </section>
 
-              {/* STEP 2: DETAILS */}
+              {/* step 2: jo method select kiya uske inputs */}
               <section className="form-section" id="methodDetails">
                 <h2>
                   <span className="step">2</span>{' '}
@@ -501,7 +506,7 @@ export default function Payment() {
                 </div>
               </section>
 
-              {/* STEP 3: BILLING */}
+              {/* step 3: shipping aur billing address same rakhna hai ya alag */}
               <section className="form-section billing-section">
                 <h2><span className="step">3</span> Billing Address</h2>
                 <label className="same-address">
@@ -595,7 +600,7 @@ export default function Payment() {
             </form>
           </section>
 
-          {/* ASIDE SUMMARY */}
+          {/* right side order summary panel */}
           <aside className="panel summary-panel">
             <h2>Order Summary</h2>
             <div id="orderItems" className="order-items">

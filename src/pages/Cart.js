@@ -5,11 +5,12 @@ import ProductCard from '../components/ProductCard';
 
 export default function Cart() {
   const { cart, removeFromCart, changeCartQty, showToast } = useCart();
-  // const { currentUser } = useAuth(); // unused
+  // pehle currentUser le rahe the par ab AuthContext se sidha cartKey mil jaata hai
   const navigate = useNavigate();
 
   const [couponCode, setCouponCode] = useState('');
 
+  // har item ka price kabhi number hota hai kabhi ₹ wali string, isliye dono handle kar rahe hain
   const subtotal = cart.reduce((s, i) => {
     let p = 0;
     if (typeof i.price === 'number') {
@@ -20,17 +21,19 @@ export default function Cart() {
     return s + p * (i.qty || 1);
   }, 0);
 
+  // 3000 se upar order pe flat 500 off rakha hai
   const discount = subtotal > 3000 ? 500 : 0;
   const total = Math.max(0, subtotal - discount);
   const totalItems = cart.reduce((s, i) => s + (i.qty || 1), 0);
 
   function handleBuyAll() {
-    if (cart.length === 0) {
-      showToast('Your cart is empty!');
-      return;
-    }
-    sessionStorage.setItem('aarika_checkout_allowed', 'true');
-    navigate('/payment');
+     if (cart.length === 0) {
+       showToast('Your cart is empty!');
+       return;
+     }
+     // payment page pe guard lagaya hai taaki bina cart ke koi direct /payment na khol le
+     sessionStorage.setItem('aarika_checkout_allowed', 'true');
+     navigate('/payment');
   }
 
   function handleApplyCoupon() {
@@ -89,7 +92,7 @@ export default function Cart() {
       </p>
 
       <div className="cart-layout">
-        {/* LEFT CART */}
+        {/* left side pe saare cart items ki list */}
         <section className="cart-box">
           <div className="cart-header">
             <h2 id="cart-items-heading">Cart Items ({totalItems})</h2>
@@ -170,7 +173,7 @@ export default function Cart() {
           </div>
         </section>
 
-        {/* SUMMARY */}
+        {/* right side mein bill summary aur checkout buttons */}
         <aside>
           <div className="summary-box">
             <h2>ORDER SUMMARY</h2>
@@ -221,7 +224,7 @@ export default function Cart() {
             </div>
           </div>
 
-          {/* COUPON */}
+          {/* coupon wala box abhi demo toast hi dikhata hai */}
           <div className="coupon-box">
             <h4>Have a Coupon?</h4>
             <div className="coupon-form">
@@ -237,7 +240,7 @@ export default function Cart() {
         </aside>
       </div>
 
-      {/* RECOMMENDED */}
+      {/* neeche recommended products taaki page khaali na lage */}
       <section className="recommendations">
         <h2 className="section-title">YOU MAY ALSO LIKE</h2>
         <div className="leaf-line">Handpicked for You</div>

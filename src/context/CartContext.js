@@ -34,7 +34,7 @@ export function CartProvider({ children }) {
   const [wishlist, setWishlist] = useState(getWishlist);
   const [toast, setToast] = useState(null);
 
-  // Re-read from localStorage whenever cartKey/wishlistKey might change (login/logout)
+  // user login ya logout kare toh localStorage se naya cart/wishlist dobara load karna padta hai
   useEffect(() => {
     setCart(getCart());
     setWishlist(getWishlist());
@@ -42,10 +42,11 @@ export function CartProvider({ children }) {
   }, [cartKey(), wishlistKey()]);
 
   function showToast(msg) {
-    setToast(msg);
-    setTimeout(() => setToast(null), 2400);
+     setToast(msg);
+     setTimeout(() => setToast(null), 2400);
   }
 
+  // same product alag size mein ho toh alag item maante hain (name + size ko id banaya hai)
   function addToCart(product, selectedSize) {
     const size = selectedSize || product.size || 'M';
     const name = product.name || product.title;
@@ -81,6 +82,7 @@ export function CartProvider({ children }) {
     showToast('Item removed from cart', '#8b6c3b');
   }
 
+  // qty 1 se neeche na jaye isliye Math.max lagaya hai
   function changeCartQty(id, delta) {
     setCart(prev => {
       const updated = prev.map(i => i.id === id ? { ...i, qty: Math.max(1, (i.qty || 1) + delta) } : i);
@@ -94,6 +96,7 @@ export function CartProvider({ children }) {
     saveCart([]);
   }
 
+  // agar pehle se wishlist mein hai toh hata do, warna add kar do
   function toggleWishlist(product, selectedSize) {
     const size = selectedSize || product.size || 'M';
     const name = product.name || product.title;

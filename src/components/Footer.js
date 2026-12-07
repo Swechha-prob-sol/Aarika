@@ -1,12 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+// sabhi main pages ke neeche yehi common footer lagta hai
 export default function Footer() {
   return (
     <div className="footer-wrapper">
       <footer className="footer-main">
         <div className="footer-container">
-          <div className="footer-column brand-column">
+           {/* brand intro aur social links wala column */}
+           <div className="footer-column brand-column">
             <div className="footer-logo">
               <img src="/photos/logo.png" alt="Aarika Logo" className="brand-logo-img" />
             </div>

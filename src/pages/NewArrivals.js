@@ -103,7 +103,7 @@ export default function NewArrivals() {
 
   return (
     <div className="new-arrivals-page">
-      {/* Hero Section */}
+      {/* new arrivals ka top banner */}
       <section className="arrivals-hero">
         <div className="hero-left">
           <p className="eyebrow">FRESH STYLES</p>
@@ -135,7 +135,7 @@ export default function NewArrivals() {
         </div>
       </section>
 
-      {/* Section Header */}
+      {/* grid se pehle section title aur divider */}
       <div className="section-header" id="arrivals-grid">
         <p className="section-subtitle">LATEST FROM AARIKA</p>
         <h2 className="section-title">NEW ARRIVALS</h2>
@@ -147,13 +147,13 @@ export default function NewArrivals() {
         <p className="section-desc">Be the first to wear what's next.</p>
       </div>
 
-      {/* Product Grid */}
+      {/* naye products ka grid */}
       <section className="arrivals-products">
-        <div className="arrivals-grid">
-          {products.map(p => (
-            <ProductCard key={p.name} product={p} />
-          ))}
-        </div>
+         <div className="arrivals-grid">
+           {products.map(p => (
+             <ProductCard key={p.name} product={p} />
+           ))}
+         </div>
       </section>
     </div>
   );

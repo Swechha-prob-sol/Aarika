@@ -27,7 +27,7 @@ import Search from './pages/Search';
 import Menu from './pages/Menu';
 import LoadingPage from './pages/LoadingPage';
 
-// Import ALL original CSS files
+// saari purani CSS files yahin ek saath import kar li hain, alag se merge karne ka time nahi mila
 import './css/styles.css';
 import './css/navbar_search.css';
 import './css/cart.css';
@@ -43,7 +43,8 @@ import './css/basic_style.css';
 
 function AppLayout() {
   const location = useLocation();
-  const hideChrome = ['/login', '/signup', '/loading'].includes(location.pathname);
+   // login, signup aur loading screen pe navbar/footer hide karna hai
+   const hideChrome = ['/login', '/signup', '/loading'].includes(location.pathname);
 
   React.useEffect(() => {
     document.body.classList.toggle('no-navbar', hideChrome);
@@ -68,6 +69,7 @@ function AppLayout() {
         <Route path="/search" element={<Search />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/loading" element={<LoadingPage />} />
+        {/* ye neeche wale routes bina login ke open nahi hone chahiye */}
         <Route path="/cart" element={
           <ProtectedRoute><Cart /></ProtectedRoute>
         } />
@@ -89,6 +91,7 @@ function AppLayout() {
   );
 }
 
+// Auth aur Cart context dono wrap kiye hain taaki har page pe user aur bag state mil jaye
 function App() {
   return (
     <Router>

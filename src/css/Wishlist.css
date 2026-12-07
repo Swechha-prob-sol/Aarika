@@ -1,6 +1,6 @@
-/* Wishlist.css - Styles for the Wishlist Page (Mobile First) */
+/* wishlist page ke styles (mobile-first) */
 
-/* Top Banner – reuse existing styles */
+/* top banner override */
 .arrivals-top-banner {
     background: #0a0a0a;
     color: #fff;
@@ -8,10 +8,10 @@
     padding: 0.5rem 5%;
 }
 
-/* Hero Banner */
+/* wishlist hero banner */
 .wishlist-hero {
     background: url('../photos/leafy_bg.jpg') no-repeat center center;
-    background-color: #0b1a11; /* fallback */
+    background-color: #0b1a11; /* fallback dark green */
     background-size: cover;
     color: #fff;
     padding: 60px 20px;
@@ -50,7 +50,7 @@
     font-size: 2.5rem;
     font-weight: 400;
     margin: 0 0 10px;
-    color: #c59b5f; /* gold accent */
+    color: #c59b5f; /* gold shade */
 }
 
 .wishlist-hero .gold-underline {
@@ -65,7 +65,7 @@
     color: #d1d1d1;
 }
 
-/* Section Header – reuse same styling as arrivals */
+/* section header (new arrivals jaisa hi hai) */
 .section-header {
     text-align: center;
     padding: 40px 20px 20px;
@@ -97,20 +97,20 @@
     transform: rotate(45deg);
 }
 
-/* Product Grid */
+/* saved items ka grid */
 .wishlist-products {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 15px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px 60px;
 }
 
 .wishlist-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
 }
 
-/* Product Card */
+/* product card layout */
 .product-card {
     background: #fff;
     border: 1px solid #eaeaea;
@@ -219,7 +219,7 @@
     color: #555;
 }
 
-/* Responsive breakpoints (mobile‑first) */
+/* mobile-first breakpoints */
 @media (min-width: 450px) {
     .wishlist-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -233,9 +233,7 @@
     .wishlist-grid { grid-template-columns: repeat(6, 1fr); }
 }
 
-/* ============================================================
-   Shared Product Card Styles (Wishlist variant — remove btn)
-   ============================================================ */
+/* wishlist card ke shared styles (remove button ke saath) */
 .product-card { background: #ffffff; border: 1px solid #e6e0d6; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: all 0.3s cubic-bezier(0.25,0.8,0.25,1); position: relative; }
 .product-card:hover { transform: translateY(-6px); border-color: #c59b5f; box-shadow: 0 12px 28px rgba(17,44,27,0.12); }
 .card-image-box { position: relative; width: 100%; aspect-ratio: 3/4; overflow: hidden; background: #f7f4ee; }

@@ -11,6 +11,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
+  // agar user pehle se logged in hai toh login page pe rukne ka matlab nahi, home bhej do
   useEffect(() => {
     if (currentUser) {
       navigate('/', { replace: true });
@@ -18,14 +19,15 @@ export default function Login() {
   }, [currentUser, navigate]);
 
   function handleSubmit(e) {
-    e.preventDefault();
-    setError('');
-    const err = login(email.trim().toLowerCase(), password);
-    if (err) {
-      setError(err);
-    } else {
-      navigate('/');
-    }
+     e.preventDefault();
+     setError('');
+     // AuthContext ka login() error string ya null return karta hai
+     const err = login(email.trim().toLowerCase(), password);
+     if (err) {
+       setError(err);
+     } else {
+       navigate('/');
+     }
   }
 
   return (

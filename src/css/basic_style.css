@@ -108,7 +108,7 @@ html{
     margin:2px 0 20px;
 }
 
-/* CATEGORIES: Desktop / Laptop (>= 1000px) -> STRICTLY SINGLE ROW */
+/* desktop pe category icons ek hi row mein rehne chahiye */
 section#categories .categories,
 .section .categories{
     display:flex;
@@ -500,7 +500,7 @@ section#categories .categories,
     }
 }
 
-/* Bottom Navigation Bar - Strictly Hidden on Laptop/Desktop, Shown on Mobile */
+/* bottom navigation bar sirf mobile pe show hogi */
 .bottom-nav {
     display: none !important;
 }

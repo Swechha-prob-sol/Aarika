@@ -2,17 +2,19 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
+// sirf mobile screen pe neeche wali sticky navigation bar dikhane ke liye
 export default function BottomNav() {
   const { currentUser, showLoginModal } = useAuth();
   const navigate = useNavigate();
 
+  // agar user login nahi hai toh direct page kholne ki jagah login popup dikha dete hain
   function handleProtected(e, path) {
-    if (!currentUser) {
-      e.preventDefault();
-      showLoginModal(false);
-    } else {
-      navigate(path);
-    }
+     if (!currentUser) {
+       e.preventDefault();
+       showLoginModal(false);
+     } else {
+       navigate(path);
+     }
   }
 
   return (

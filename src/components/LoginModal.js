@@ -2,17 +2,20 @@ import React, { useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
+// jab bina login kiye cart, wishlist ya account kholne ki koshish ho toh yeh popup aata hai
 export default function LoginModal() {
   const { loginModalOpen, isModalGate, hideLoginModal } = useAuth();
   const navigate = useNavigate();
 
   const handleDismiss = useCallback(() => {
     hideLoginModal();
+    // agar kisi protected route ne gate kiya tha toh modal band karne pe home bhej do
     if (isModalGate) {
       navigate('/', { replace: true });
     }
   }, [hideLoginModal, isModalGate, navigate]);
 
+  // modal khula ho toh background scroll lock aur Esc key se close handle karna zaroori hai
   useEffect(() => {
     if (!loginModalOpen) return;
 
@@ -35,13 +38,13 @@ export default function LoginModal() {
   if (!loginModalOpen) return null;
 
   function handleLogin() {
-    hideLoginModal();
-    navigate('/login');
+     hideLoginModal();
+     navigate('/login');
   }
 
   function handleSignup() {
-    hideLoginModal();
-    navigate('/signup');
+     hideLoginModal();
+     navigate('/signup');
   }
 
   return (

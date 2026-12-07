@@ -99,7 +99,7 @@ export default function Kids() {
 
   return (
     <div className="kids-page">
-      {/* HERO */}
+      {/* kids page ka top hero banner */}
       <div className="hero1">
         <img src="/photos/kidsherosection.png" alt="Kids Natural Fashion" />
         <div className="hero-content">
@@ -114,7 +114,7 @@ export default function Kids() {
         </div>
       </div>
 
-      {/* CATEGORIES */}
+      {/* categories grid (click karne pe search page pe filter ho jaata hai) */}
       <section className="section" id="categories">
         <h2 className="section-title">SHOP BY CATEGORY</h2>
         <div className="leaf-line"></div>
@@ -146,18 +146,18 @@ export default function Kids() {
         </div>
       </section>
 
-      {/* BEST SELLERS */}
+      {/* kids best sellers */}
       <section className="section products-section">
-        <h2 className="section-title">BEST SELLERS</h2>
-        <div className="leaf-line"></div>
-        <div className="products">
-          {bestSellers.map(p => (
-            <ProductCard key={p.name} product={p} />
-          ))}
-        </div>
+         <h2 className="section-title">BEST SELLERS</h2>
+         <div className="leaf-line"></div>
+         <div className="products">
+           {bestSellers.map(p => (
+             <ProductCard key={p.name} product={p} />
+           ))}
+         </div>
       </section>
 
-      {/* OCCASIONS */}
+      {/* occasion wise cards */}
       <section className="section">
         <h2 className="section-title">SHOP BY OCCASION</h2>
         <div className="leaf-line"></div>
@@ -197,7 +197,7 @@ export default function Kids() {
         </div>
       </section>
 
-      {/* COLLECTION */}
+      {/* beech ka collection promo */}
       <section className="collection">
         <img src="/photos/collection.png" alt="Kids Collection" />
         <div className="collection-text">
@@ -213,7 +213,7 @@ export default function Kids() {
         </div>
       </section>
 
-      {/* TRENDING */}
+      {/* trending styles row */}
       <section className="section">
         <h2 className="section-title">TRENDING STYLES</h2>
         <div className="leaf-line">Little Favorites</div>
@@ -224,7 +224,7 @@ export default function Kids() {
         </div>
       </section>
 
-      {/* STYLE INSPIRATION */}
+      {/* neeche style inspiration cards */}
       <section className="section inspiration-section">
         <h2 className="section-title">STYLE INSPIRATION</h2>
         <div className="inspiration">

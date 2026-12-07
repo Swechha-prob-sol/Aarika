@@ -17,7 +17,7 @@ ul{
             font-family: inherit;
         }
 
-        /* PAGE */
+        /* cart page ka main container */
         .page {
             max-width: 1280px;
             margin: auto;
@@ -50,7 +50,7 @@ ul{
             align-items: start;
         }
 
-        /* CART ITEMS */
+        /* left side cart items box */
         .cart-box,
         .summary-box {
             background: #fff;
@@ -198,7 +198,7 @@ ul{
             font-size: 11px;
         }
 
-        /* SUMMARY */
+        /* right side order summary box (scroll ke saath sticky rakha hai) */
         .summary-box {
             padding: 23px;
             position: sticky;
@@ -295,7 +295,7 @@ ul{
             font-size: 16px;
         }
 
-        /* COUPON */
+        /* coupon code lagane wala box */
         .coupon-box {
             margin-top: 20px;
             background: #f1f3e9;
@@ -333,7 +333,7 @@ ul{
             cursor: pointer;
         }
 
-        /* RECOMMENDATIONS */
+        /* neeche recommended products grid */
         .recommendations {
             margin-top: 55px;
         }
@@ -399,7 +399,7 @@ ul{
             color: #fff;
         }
 
-        /* RESPONSIVE */
+        /* tablet aur mobile breakpoints */
         @media (max-width: 1050px) {
             nav ul {
                 gap: 13px;

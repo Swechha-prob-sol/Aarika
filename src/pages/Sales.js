@@ -142,7 +142,7 @@ export default function Sales() {
 
   return (
     <div className="sales-page">
-      {/* Hero Section */}
+      {/* sale page ka main offer banner */}
       <section className="sale-hero">
         <div className="sale-hero-content">
           <p className="eyebrow">LIMITED TIME OFFER</p>
@@ -160,7 +160,7 @@ export default function Sales() {
         </div>
       </section>
 
-      {/* Results count */}
+      {/* total kitne sale items hain wo line */}
       <div className="results-info" id="sales-grid">
         <p>Showing 15 results</p>
         <div className="separator">
@@ -170,13 +170,13 @@ export default function Sales() {
         </div>
       </div>
 
-      {/* Product Grid */}
+      {/* discounted products grid */}
       <section className="sales-products">
-        <div className="sales-grid">
-          {saleProducts.map(p => (
-            <ProductCard key={p.name} product={p} />
-          ))}
-        </div>
+         <div className="sales-grid">
+           {saleProducts.map(p => (
+             <ProductCard key={p.name} product={p} />
+           ))}
+         </div>
       </section>
     </div>
   );

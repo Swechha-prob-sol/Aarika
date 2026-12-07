@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 
 export default function Home() {
+  // home page ke hardcoded trending aur featured cards (backend se nahi aa rahe abhi)
   const trendingProducts = [
     {
       name: 'Embroidered Ethnic Dress',
@@ -83,7 +84,7 @@ export default function Home() {
 
   return (
     <div className="home-page">
-      {/* Hero Section */}
+      {/* main landing hero section */}
       <section
         className="hero"
         id="home"
@@ -123,7 +124,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Categories Section */}
+      {/* women, men aur kids category cards */}
       <section className="categories" id="shop" style={{ display: 'block' }}>
         <header className="section-head" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <p className="section-eyebrow">Shop By Category</p>
@@ -157,21 +158,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trending Products */}
+      {/* trending products row */}
       <section className="trending-products">
         <header className="section-head">
-          <p className="section-eyebrow">Trending Now</p>
-          <h2>Trending Products</h2>
+           <p className="section-eyebrow">Trending Now</p>
+           <h2>Trending Products</h2>
         </header>
 
         <div className="products-grid">
-          {trendingProducts.map(p => (
-            <ProductCard key={p.name} product={p} />
-          ))}
+           {trendingProducts.map(p => (
+             <ProductCard key={p.name} product={p} />
+           ))}
         </div>
       </section>
 
-      {/* Promotional Banner */}
+      {/* beech ka sale promo banner */}
       <section className="promo-banner">
         <img src="/photos/promo.png" alt="Models wearing the latest StyleHub clothing collection" />
         <div className="promo-content">
@@ -181,7 +182,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Products */}
+      {/* featured/best seller cards */}
       <section className="featured-products">
         <header className="section-head">
           <p className="section-eyebrow">Best Sellers</p>
@@ -195,7 +196,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Shop With Us */}
+      {/* shipping aur returns wale 4 info cards */}
       <section className="why-shop">
         <div className="why-grid">
           <article className="why-card">
@@ -217,7 +218,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
+      {/* customer reviews section */}
       <section className="testimonials" id="testimonials">
         <h4 className="testimonials-subtitle">WHAT OUR CUSTOMERS SAY</h4>
         <h2 className="testimonials-title">Customer Testimonials</h2>

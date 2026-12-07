@@ -17,20 +17,22 @@ export default function SignUp() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
+  // pehle se login hai toh wapas home bhej do
   useEffect(() => {
     if (currentUser) {
       navigate('/', { replace: true });
     }
   }, [currentUser, navigate]);
 
+  // phone field mein sirf numbers aur max 10 digits allow kar rahe hain
   function handleChange(e) {
-    const { name, value } = e.target;
-    if (name === 'phone') {
-      const numeric = value.replace(/\D/g, '').slice(0, 10);
-      setFormData(prev => ({ ...prev, phone: numeric }));
-    } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
-    }
+     const { name, value } = e.target;
+     if (name === 'phone') {
+       const numeric = value.replace(/\D/g, '').slice(0, 10);
+       setFormData(prev => ({ ...prev, phone: numeric }));
+     } else {
+       setFormData(prev => ({ ...prev, [name]: value }));
+     }
   }
 
   function handleSubmit(e) {

@@ -1,5 +1,4 @@
-/* Aarika Search & Results Page Styles */
-/* Clean White Luxury Design with Forest Green Buttons & Gold Accents */
+/* search aur results page ki css (white theme + green/gold accents) */
 
 :root {
     --gold-primary: #c59b5f;
@@ -19,7 +18,7 @@
     --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Page Layout */
+/* main wrapper */
 .search-page-wrapper {
     background-color: #ffffff;
     color: var(--text-body);
@@ -28,7 +27,7 @@
     padding-bottom: 0;
 }
 
-/* Hero / Header Section */
+/* upar search hero header */
 .search-header-hero {
     background: linear-gradient(180deg, #fbf9f5 0%, #ffffff 100%);
     padding: 3rem 1.5rem 2.2rem;
@@ -63,7 +62,7 @@
     margin: 0 auto 1.8rem;
 }
 
-/* Main Search Box */
+/* search input bar */
 .search-bar-container {
     max-width: 680px;
     margin: 0 auto;
@@ -150,7 +149,7 @@
     transform: translateY(-1px);
 }
 
-/* Category Filter Chips */
+/* category filter chips row */
 .search-categories-bar {
     max-width: 1200px;
     margin: 1.8rem auto 0;
@@ -191,7 +190,7 @@
     box-shadow: 0 4px 12px rgba(17, 44, 27, 0.2);
 }
 
-/* Results Info Bar */
+/* results count aur sort dropdown bar */
 .results-info-container {
     max-width: 1240px;
     margin: 2rem auto 1.5rem;
@@ -242,7 +241,7 @@
     border-color: var(--forest-green);
 }
 
-/* Products Grid */
+/* products grid */
 .products-grid {
     max-width: 1240px;
     margin: 0 auto;
@@ -252,7 +251,7 @@
     gap: 1.8rem;
 }
 
-/* Product Card - Clean White */
+/* single product card */
 .product-card {
     background: var(--card-bg);
     border: 1px solid var(--border-light);
@@ -291,7 +290,7 @@
     transform: scale(1.05);
 }
 
-/* Badges */
+/* top badges aur wishlist heart button */
 .card-badge {
     position: absolute;
     top: 12px;
@@ -346,7 +345,7 @@
     100% { transform: scale(1); }
 }
 
-/* Card Body */
+/* card ke neeche details */
 .card-details {
     padding: 1.1rem 1rem 0.6rem;
     display: flex;
@@ -399,20 +398,20 @@
     font-weight: 700;
 }
 
-/* Size Chips */
+/* size select chips */
 .card-sizes-label {
-    font-size: 0.72rem;
-    color: #666666;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
 }
 
 .card-sizes-row {
-    display: flex;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-    margin-bottom: 1rem;
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
 }
 
 .size-pill {
@@ -438,7 +437,7 @@
     font-weight: 700;
 }
 
-/* Card Add Button - Green only in the buttons! */
+/* add to cart button */
 .card-add-cart-btn {
     margin-top: auto;
     width: 100%;
@@ -468,7 +467,7 @@
     color: #ffffff;
 }
 
-/* Empty State */
+/* jab koi matching item na mile toh empty state */
 .search-empty-state {
     max-width: 600px;
     margin: 4rem auto;
@@ -537,7 +536,7 @@
     transform: translateY(-2px);
 }
 
-/* Toast Notification */
+/* toast notification */
 .aarika-toast {
     position: fixed;
     bottom: 30px;
@@ -568,12 +567,12 @@
     }
 }
 
-/* Bottom Navigation Bar - Strictly Hidden on Laptop/Desktop, Shown on Mobile */
+/* bottom nav bar sirf mobile pe dikhegi */
 .bottom-nav {
     display: none !important;
 }
 
-/* Responsive Media Queries */
+/* responsive grids */
 @media (min-width: 1200px) {
     .products-grid {
         grid-template-columns: repeat(4, 1fr);
@@ -588,7 +587,7 @@
     }
 }
 
-/* Mobile & Tablet Styles (Screens <= 768px) */
+/* tablet aur mobile layout */
 @media (max-width: 768px) {
     .bottom-nav {
         display: flex !important;
@@ -617,7 +616,7 @@
         margin-bottom: 0.5rem !important;
     }
 
-    /* Horizontal swipeable category chips */
+    /* horizontal scroll wale category chips */
     .search-categories-bar {
         display: flex !important;
         overflow-x: auto !important;
@@ -641,7 +640,7 @@
         font-size: 0.82rem !important;
     }
 
-    /* 2 Product Grid on Mobile */
+    /* mobile pe 2-column grid */
     .products-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -683,7 +682,7 @@
     }
 }
 
-/* Compact Mobile Screens (Screens <= 600px) */
+/* chhoti mobile screens (600px se neeche) */
 @media (max-width: 600px) {
     .search-header-hero {
         padding: 1.6rem 0.6rem 1.1rem !important;
@@ -705,7 +704,7 @@
         width: 40px !important;
     }
 
-    /* Fix: Search bar & Search Button CSS on Mobile */
+    /* mobile pe search bar full width fit karne ke liye */
     .search-bar-container {
         width: 100% !important;
         max-width: 100% !important;
@@ -754,7 +753,7 @@
         box-shadow: none !important;
     }
 
-    /* Fix: Sleek, compact Results Count & Sort By Feature on Mobile */
+    /* results count aur sort ek line mein compact rakha hai */
     .results-info-container {
         padding: 0 0.65rem !important;
         margin: 1rem auto 0.75rem !important;
@@ -805,7 +804,7 @@
         cursor: pointer !important;
     }
 
-    /* 2 Product Grid on Phones (<= 600px) */
+    /* phones pe 2-column grid */
     .products-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;

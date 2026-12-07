@@ -1,6 +1,6 @@
-/* NewArrivals.css - Specific styles for the New Arrivals Page - Mobile First */
+/* new arrivals page ki css (mobile-first likhi hai) */
 
-/* Top Banner Overrides */
+/* top banner padding thoda adjust kiya hai */
 .arrivals-top-banner {
     padding: 0.6rem 5%;
 }
@@ -20,10 +20,10 @@
     margin-right: 5px;
 }
 
-/* Hero Banner */
+/* upar wala leafy hero banner */
 .arrivals-hero {
     background: url('../photos/leafy_bg.jpg') no-repeat center center;
-    background-color: #0b1a11; /* fallback */
+    background-color: #0b1a11; /* image load na ho toh fallback color */
     background-size: cover;
     color: #fff;
     padding: 40px 20px;
@@ -50,7 +50,7 @@
     z-index: 2;
 }
 
-/* Slider Button */
+/* slider prev/next buttons */
 .slider-btn {
     background: rgba(255,255,255,0.1);
     border: 1px solid rgba(255,255,255,0.2);
@@ -71,10 +71,10 @@
 }
 
 .prev-btn {
-    display: none; /* Hide on mobile by default */
+    display: none; /* mobile pe hide rakha hai */
 }
 
-/* Hero Left */
+/* hero left text block */
 .hero-left {
     display: flex;
     flex-direction: column;
@@ -100,7 +100,7 @@
     font-family: 'Times New Roman', Times, serif;
     font-size: 2.5rem;
     font-weight: 400;
-    color: #c59b5f; /* gold */
+    color: #c59b5f; /* gold shade */
     line-height: 1;
     margin-bottom: 15px;
 }
@@ -129,7 +129,7 @@
     background-color: #dcb365;
 }
 
-/* Hero Center */
+/* hero center cursive heading */
 .hero-center {
     display: flex;
     flex-direction: column;
@@ -157,7 +157,7 @@
     background-color: #c59b5f;
 }
 
-/* Hero Right (Arch) */
+/* right side arch box */
 .arch-box {
     border: 1px solid #c59b5f;
     border-radius: 100px 100px 0 0;
@@ -183,7 +183,7 @@
     margin: 0;
 }
 
-/* Section Header */
+/* section title aur diamond divider */
 .section-header {
     text-align: center;
     padding: 60px 20px 20px;
@@ -230,7 +230,7 @@
     color: #555;
 }
 
-/* Products Grid */
+/* new arrivals products grid */
 .arrivals-products {
     max-width: 1400px;
     margin: 0 auto;
@@ -257,7 +257,7 @@
 .product-image-container {
     position: relative;
     background-color: #eee9e3;
-    padding-top: 130%; /* Aspect ratio */
+    padding-top: 130%; /* aspect ratio fixed rakhne ke liye */
     overflow: hidden;
 }
 
@@ -317,7 +317,7 @@
 }
 
 .price {
-    color: #b5803d; /* dark gold/brown */
+    color: #b5803d; /* dark gold */
     font-weight: 600;
     font-size: 1.05rem;
 }
@@ -342,13 +342,13 @@
     margin-left: 5px;
 }
 
-/* Pagination */
+/* neeche pagination links */
 .pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    flex-wrap: wrap;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
 }
 
 .pagination a {
@@ -376,7 +376,7 @@
     font-weight: bold;
 }
 
-/* Silhouettes for placeholder images */
+/* dummy placeholder shapes jab images load na hon */
 .pants-silhouette { clip-path: polygon(25% 0, 75% 0, 80% 100%, 55% 100%, 50% 30%, 45% 100%, 20% 100%); }
 .top-silhouette { clip-path: polygon(30% 0, 70% 0, 80% 20%, 90% 25%, 85% 35%, 75% 35%, 75% 100%, 25% 100%, 25% 35%, 15% 35%, 10% 25%, 20% 20%); }
 .skirt-silhouette { clip-path: polygon(35% 0, 65% 0, 75% 25%, 85% 50%, 95% 100%, 5% 100%, 15% 50%, 25% 25%); }
@@ -393,9 +393,9 @@
 .dress-silhouette-10 { clip-path: polygon(30% 0, 70% 0, 70% 15%, 85% 40%, 75% 100%, 25% 100%, 15% 40%, 30% 15%); }
 .pants-silhouette-2 { clip-path: polygon(20% 0, 80% 0, 85% 100%, 55% 100%, 50% 25%, 45% 100%, 15% 100%); }
 
-/* Responsive Media Queries (Mobile First) */
+/* responsive breakpoints (mobile se desktop ki taraf) */
 
-/* Large Mobile layout */
+/* large mobile */
 @media (min-width: 450px) {
     .arrivals-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -403,7 +403,7 @@
     }
 }
 
-/* Tablet layout */
+/* tablet view */
 @media (min-width: 768px) {
     .arrivals-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -411,7 +411,7 @@
     }
 }
 
-/* Small Desktop layout */
+/* small desktop */
 @media (min-width: 1024px) {
     .arrivals-grid {
         grid-template-columns: repeat(4, 1fr);
@@ -447,7 +447,7 @@
     }
 }
 
-/* Large Desktop layout (6 columns) */
+/* badi screen pe 6 columns kar diye */
 @media (min-width: 1400px) {
     .arrivals-grid {
         grid-template-columns: repeat(6, 1fr);
@@ -479,9 +479,7 @@
     }
 }
 
-/* ============================================================
-   Shared Product Card Styles (consistent across all pages)
-   ============================================================ */
+/* common product card styles */
 .product-card {
     background: #ffffff;
     border: 1px solid #e6e0d6;

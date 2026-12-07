@@ -8,6 +8,7 @@ export default function SearchModal({ isOpen, onClose }) {
   const inputRef = useRef(null);
   const navigate = useNavigate();
 
+  // overlay open hote hi input pe focus aur Esc key listener lagana hai
   useEffect(() => {
     if (isOpen) {
       setQuery('');
@@ -24,6 +25,7 @@ export default function SearchModal({ isOpen, onClose }) {
     }
   }, [isOpen, onClose]);
 
+  // dropdown mein zyada bheed na ho isliye top 5 matching products hi dikha rahe hain
   useEffect(() => {
     const trimmed = query.trim();
     if (!trimmed) {
@@ -37,16 +39,17 @@ export default function SearchModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   function handleSubmit(e) {
-    if (e) e.preventDefault();
-    const trimmed = query.trim();
-    onClose();
-    if (trimmed) {
-      navigate(`/search?q=${encodeURIComponent(trimmed)}`);
-    } else {
-      navigate('/search');
-    }
+     if (e) e.preventDefault();
+     const trimmed = query.trim();
+     onClose();
+     if (trimmed) {
+       navigate(`/search?q=${encodeURIComponent(trimmed)}`);
+     } else {
+       navigate('/search');
+     }
   }
 
+  // bahar dark backdrop pe click karne se popup band ho jaye
   function handleBackdropClick(e) {
     if (e.target.classList.contains('nav-search-overlay')) {
       onClose();

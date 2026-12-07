@@ -99,7 +99,7 @@ export default function Men() {
 
   return (
     <div className="men-page">
-      {/* HERO */}
+      {/* men collection ka hero banner */}
       <div className="hero1">
         <img src="/photos/hero_section_men.png" alt="Men Natural Fashion" />
         <div className="hero-content" style={{ left: '30%' }}>
@@ -114,7 +114,7 @@ export default function Men() {
         </div>
       </div>
 
-      {/* CATEGORIES */}
+      {/* categories section */}
       <section className="section" id="categories">
         <h2 className="section-title">SHOP BY CATEGORY</h2>
         <div className="categories">
@@ -145,17 +145,17 @@ export default function Men() {
         </div>
       </section>
 
-      {/* BEST SELLERS */}
+      {/* best sellers products */}
       <section className="section products-section">
-        <h2 className="section-title">BEST SELLERS</h2>
-        <div className="products">
-          {bestSellers.map(p => (
-            <ProductCard key={p.name} product={p} />
-          ))}
-        </div>
+         <h2 className="section-title">BEST SELLERS</h2>
+         <div className="products">
+           {bestSellers.map(p => (
+             <ProductCard key={p.name} product={p} />
+           ))}
+         </div>
       </section>
 
-      {/* OCCASIONS */}
+      {/* shop by occasion cards */}
       <section className="section">
         <h2 className="section-title">SHOP BY OCCASION</h2>
         <div className="occasions">
@@ -193,7 +193,7 @@ export default function Men() {
         </div>
       </section>
 
-      {/* COLLECTION */}
+      {/* mid-page collection banner */}
       <section className="collection">
         <img src="/photos/collection.png" alt="Men Collection" />
         <div className="collection-text">
@@ -209,7 +209,7 @@ export default function Men() {
         </div>
       </section>
 
-      {/* TRENDING */}
+      {/* trending styles grid */}
       <section className="section">
         <h2 className="section-title">TRENDING STYLES</h2>
         <div className="leaf-line">Handpicked for You</div>
@@ -220,7 +220,7 @@ export default function Men() {
         </div>
       </section>
 
-      {/* STYLE INSPIRATION */}
+      {/* lookbook / style inspiration */}
       <section className="section inspiration-section">
         <h2 className="section-title">STYLE INSPIRATION</h2>
         <div className="inspiration">

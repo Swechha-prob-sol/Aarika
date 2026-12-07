@@ -26,23 +26,19 @@
   --radius-lg: 22px;
   --radius-md: 14px;
 
-  /* Card width — mobile value here, desktop value in the breakpoint block */
+  /* card width mobile ke hisaab se, desktop breakpoint pe badha denge */
   --card-width: 420px;
 }
 
 
-/* ==========================================================================
-   GLOBAL
-   ========================================================================== */
+/* global box-sizing reset */
 
 *{
   box-sizing: border-box;
 }
 
 
-/* ==========================================================================
-   PAGE BACKGROUND
-   ========================================================================== */
+/* account page ka leafy background */
 
 .account-page{
   margin: 0;
@@ -64,9 +60,7 @@
 }
 
 
-/* ==========================================================================
-   ACCOUNT PAGE
-   ========================================================================== */
+/* card ko center align karne ke liye */
 
 .account-page{
   display: flex;
@@ -74,9 +68,7 @@
 }
 
 
-/* ==========================================================================
-   ACCOUNT CARD
-   ========================================================================== */
+/* main account card */
 
 .account-card{
   width: 100%;
@@ -94,7 +86,7 @@
 }
 
 
-/* Small decorative gold accent above the card contents */
+/* card ke upar chhoti gold line decoration */
 .account-card::before{
   content: "";
 
@@ -113,9 +105,7 @@
 }
 
 
-/* ==========================================================================
-   HEADER
-   ========================================================================== */
+/* card header aur logo */
 
 .account-header{
   text-align: center;
@@ -155,9 +145,7 @@
 }
 
 
-/* ==========================================================================
-   PROFILE SUMMARY
-   ========================================================================== */
+/* avatar aur member name section */
 
 .profile-summary{
   text-align: center;
@@ -213,9 +201,7 @@
 }
 
 
-/* ==========================================================================
-   SHARED ICON RULES
-   ========================================================================== */
+/* sab svg icons ke common rules */
 
 .icon{
   fill: none;
@@ -246,10 +232,7 @@
 }
 
 
-/* ==========================================================================
-   FIELD GROUP
-   Username / Age / Phone / Address / Password
-   ========================================================================== */
+/* username, age, phone, address aur password wali rows */
 
 .field-group{
   border: 1px solid var(--border-color);
@@ -321,9 +304,7 @@
 }
 
 
-/* ==========================================================================
-   FIELD ACTION BUTTONS
-   ========================================================================== */
+/* edit aur chevron action buttons */
 
 .field-action{
   flex-shrink: 0;
@@ -355,7 +336,7 @@
 
 
 .field-action--edit{
-  display: none; /* hidden on mobile — shown at the desktop breakpoint */
+  display: none; /* mobile pe hide rakha hai, desktop pe dikhega */
 
   color: var(--accent-gold);
 
@@ -379,10 +360,7 @@
 }
 
 
-/* ==========================================================================
-   LINK GROUP
-   Wishlist / My Orders 
-   ========================================================================== */
+/* wishlist aur my orders wali link rows */
 
 .link-group{
   border: 1px solid var(--border-color);
@@ -444,9 +422,7 @@
 }
 
 
-/* ==========================================================================
-   SIGN OUT
-   ========================================================================== */
+/* logout button */
 
 .signout-btn{
   width: 100%;
@@ -463,10 +439,7 @@
 
   border-radius: var(--radius-md);
 
-  /*
-    Slight gradient gives the button more depth while
-    staying within the same dark green palette.
-  */
+  /* halka sa green gradient taaki button thoda alag dikhe */
   background: linear-gradient(
     135deg,
     #30482a,
@@ -511,9 +484,7 @@
 }
 
 
-/* ==========================================================================
-   HELP TEXT
-   ========================================================================== */
+/* neeche contact support link */
 
 .help-text{
   text-align: center;
@@ -544,12 +515,7 @@
 }
 
 
-/* ==========================================================================
-   BREAKPOINT — mobile → desktop switch
-   ==========================================================================
-   Everything above is mobile.
-   Everything below only applies from this width up.
-   ========================================================================== */
+/* desktop breakpoint — iske upar card thoda chauda ho jaata hai */
 
 @media (min-width: 768px){
 

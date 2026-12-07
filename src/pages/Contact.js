@@ -14,16 +14,17 @@ export default function Contact() {
     setFormData(prev => ({ ...prev, [name]: value }));
   }
 
+  // form submit hone par abhi bas green banner dikha ke inputs clear kar dete hain
   function handleSubmit(e) {
-    e.preventDefault();
-    setSubmitted(true);
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setSubmitted(false), 5000);
+     e.preventDefault();
+     setSubmitted(true);
+     setFormData({ name: '', email: '', subject: '', message: '' });
+     setTimeout(() => setSubmitted(false), 5000);
   }
 
   return (
     <main id="contact">
-      {/* PAGE HERO */}
+      {/* upar wala intro banner */}
       <section className="contact-hero">
         <div className="eyebrow">CONTACT US</div>
         <h1>We'd Love to<br className="mobile-only" /> Hear From You</h1>
@@ -36,7 +37,7 @@ export default function Contact() {
         <p>We're here and happy to help.</p>
       </section>
 
-      {/* CONTACT INFORMATION + FORM */}
+      {/* left mein contact details aur right mein message form */}
       <section className="contact-grid">
         <div className="contact-details">
           <article className="detail-item">
@@ -157,7 +158,7 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* VALUE / SUPPORT STRIP */}
+      {/* neeche support/trust cards wali patti */}
       <section className="promise-strip" aria-label="Aarika contact benefits">
         <article className="promise-card">
           <div className="promise-icon" aria-hidden="true">
